@@ -1,13 +1,16 @@
-import { useState } from "react";
-import "./App.css";
+/* =========================
+   ACESSIBILIDADE
+========================= */
 
-function App() {
+export function Acessibilidade() {
   const [showMenu, setShowMenu] = useState(false);
 
+  //logica para mudar o tamanho do cursor
   const handleFontSize = (size) => {
     document.body.style.fontSize = `${size}px`;
   };
 
+  //logica para mudar o tema
   const handleTheme = (theme) => {
     if (theme === "high-contrast") {
       document.body.style.backgroundColor = "#000";
@@ -18,24 +21,47 @@ function App() {
     }
   };
 
+  //Lógica para mudar o tamanho do cursor
+  function changeCursorSize(size) {
+  let cursorSize;
+  switch (size) {
+    case "pequeno":
+      cursorSize = "16px";
+      break;
+    case "medio":
+      cursorSize = "24px";
+      break;
+    case "grande":
+      cursorSize = "32px";
+      break;
+    default:
+      cursorSize = "16px";
+  }
+  document.body.style.cursor = `url("./assets/images/cursor.png") ${size} ${size}, auto`;
+}
+
   return (
+  //botão flutuante para abrir o menu de acessibilidade
     <>
       <button
-        className="fixed bottom-145 right-13 text-white w-20 h-20 flex flex-col items-center justify-center"
+        className="fixed bottom-110 right-7 flex flex-col items-center justify-center border-4 rounded-4xl bg-red-700 border-white text-white w-19 h-19 z-50 hover:bg-red-800"
         onClick={() => setShowMenu((v) => !v)}
-        aria-label="Abrir menu de acessibilidade"
-      >
-        <span className="text-8xl">♿</span>
-        <p className="text-2xl p-1">Menu de acessibilidade</p>
+        aria-label="Menu de Acessibilidade">
+        <div className="flex-1 flex items-center justify-center w-full">
+          <Accessibility size={50}/>
+        </div>
       </button>
 
+
+
       {showMenu && (
-        <div className="fixed bottom-24 right-6 z-50 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg shadow-lg p-4 w-64 animate-fade-in">
-          <h2 className="text-lg font-bold mb-2">Acessibilidade</h2>
+        <div className="fixed bottom-24 right-6 z-50 bg-gray-300 dark:bg-gray-800 border border-gray-300 rounded-lg shadow-lg p-4 w-64 h-80 animate-fade-in">
+          <h2 className="text-lg font-bold ">Acessibilidade</h2>
           <div className="mb-3">
             <label className="block text-sm font-medium mb-1">
               Tamanho da fonte
             </label>
+
             <div className="flex gap-2">
               <button
                 onClick={() => handleFontSize(14)}
@@ -57,6 +83,9 @@ function App() {
               </button>
             </div>
           </div>
+
+        
+
           <div className="mb-3">
             <label className="block text-sm font-medium mb-1">Tema</label>
             <div className="flex gap-2">
@@ -74,10 +103,30 @@ function App() {
               </button>
             </div>
           </div>
+
+
+
+          <div>
+            <label className="block text-sm font-medium mb-1">
+              Tamanho do cursor
+            </label>
+            <div className="flex gap-2">
+              <button className="px-2 py-1 rounded bg-gray-200 hover:bg-gray-300"
+                onClick={() => changeCursorSize("pequeno")}>
+                  Pequeno
+              </button>
+              <button className="px-2 py-1 rounded bg-gray-200 hover:bg-gray-300"
+                onClick={() => changeCursorSize("medio")}>
+                  Médio
+              </button>
+              <button className="px-2 py-1 rounded bg-gray-200 hover:bg-gray-300"
+                onClick={() => changeCursorSize("grande")}>
+                  Grande
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </>
   );
 }
-
-export default App;
